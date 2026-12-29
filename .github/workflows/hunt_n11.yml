@@ -1,0 +1,36 @@
+name: Hunt A288583(11) Parallel
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        j: [95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q ortools
+      - name: Solve n=11 j=${{ matrix.j }}
+        run: |
+          python -c "
+          import json
+          from solve_a288583 import has_weak_sidon_zp
+          st, wit, dt = has_weak_sidon_zp(11, ${{ matrix.j }}, workers=4, time_limit=18000.0)
+          out = {'n': 11, 'j': ${{ matrix.j }}, 'status': st, 'time': round(dt, 3), 'witness': wit}
+          open('n11_j${{ matrix.j }}.json', 'w').write(json.dumps(out, indent=2))
+          print(f'n=11 j=${{ matrix.j }}: {st} ({dt:.2f}s)')
+          "
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n11-j${{ matrix.j }}
+          path: n11_j${{ matrix.j }}.json
+          retention-days: 30
