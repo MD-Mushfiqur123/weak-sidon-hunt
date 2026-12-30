@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        j: [115, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97, 96]
+        j: [95, 94, 93, 92]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,7 +24,7 @@ jobs:
           python -c "
           import json
           from solve_a288583 import has_weak_sidon_zp
-          st, wit, dt = has_weak_sidon_zp(11, ${{ matrix.j }}, workers=4, time_limit=18000.0)
+          st, wit, dt = has_weak_sidon_zp(11, ${{ matrix.j }}, workers=4, time_limit=20400.0)
           out = {'n': 11, 'j': ${{ matrix.j }}, 'status': st, 'time': round(dt, 3), 'witness': wit}
           open('n11_j${{ matrix.j }}.json', 'w').write(json.dumps(out, indent=2))
           print(f'n=11 j=${{ matrix.j }}: {st} ({dt:.2f}s)')
