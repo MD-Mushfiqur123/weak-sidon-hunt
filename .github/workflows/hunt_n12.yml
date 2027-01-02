@@ -47,7 +47,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q ortools
-      - name: Sweep n=12 j=${{ matrix.start_j }}..${{ matrix.start_j + 4 }}
+      - name: Sweep n=12 from ${{ matrix.start_j }}
         run: |
           python -c "
           import json
