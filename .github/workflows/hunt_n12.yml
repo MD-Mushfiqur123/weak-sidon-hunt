@@ -1,0 +1,67 @@
+name: Hunt A288583(12) & Extend n=11 SAT
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/hunt_n12.yml'
+
+jobs:
+  sweep_n11_sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q ortools
+      - name: Sweep n=11 j=116..145 SAT
+        run: |
+          python -c "
+          import json
+          from solve_a288583 import has_weak_sidon_zp
+          out = {}
+          for j in range(116, 146):
+              st, wit, dt = has_weak_sidon_zp(11, j, workers=4, time_limit=120.0)
+              out[str(j)] = {'n': 11, 'j': j, 'status': st, 'time': round(dt, 3), 'witness': wit}
+              print(f'n=11 j={j}: {st} ({dt:.2f}s)', flush=True)
+          open('n11_116_145.json', 'w').write(json.dumps(out, indent=2))
+          "
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n11-sat-116-145
+          path: n11_116_145.json
+          retention-days: 30
+
+  sweep_n12:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        start_j: [95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q ortools
+      - name: Sweep n=12 j=${{ matrix.start_j }}..${{ matrix.start_j + 4 }}
+        run: |
+          python -c "
+          import json
+          from solve_a288583 import has_weak_sidon_zp
+          out = {}
+          s = ${{ matrix.start_j }}
+          for j in range(s, s + 5):
+              st, wit, dt = has_weak_sidon_zp(12, j, workers=4, time_limit=600.0)
+              out[str(j)] = {'n': 12, 'j': j, 'status': st, 'time': round(dt, 3), 'witness': wit}
+              print(f'n=12 j={j}: {st} ({dt:.2f}s)', flush=True)
+          open(f'n12_{s}_{s+4}.json', 'w').write(json.dumps(out, indent=2))
+          "
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n12-${{ matrix.start_j }}
+          path: n12_*.json
+          retention-days: 30
