@@ -11,26 +11,21 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 20
       matrix:
-        j: [95, 94, 93, 92]
+        j: [95, 94, 92]
+        spec: [g3plus, g1_2_3, g1_4_6, g1_7_11, g1_12_inf, g2_4_6, g2_7_11, g2_12_inf]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q ortools
-      - name: Solve n=11 j=${{ matrix.j }}
+      - name: Solve n=11 j=${{ matrix.j }} spec=${{ matrix.spec }}
         run: |
-          python -c "
-          import json
-          from solve_a288583 import has_weak_sidon_zp
-          st, wit, dt = has_weak_sidon_zp(11, ${{ matrix.j }}, workers=4, time_limit=20400.0)
-          out = {'n': 11, 'j': ${{ matrix.j }}, 'status': st, 'time': round(dt, 3), 'witness': wit}
-          open('n11_j${{ matrix.j }}.json', 'w').write(json.dumps(out, indent=2))
-          print(f'n=11 j=${{ matrix.j }}: {st} ({dt:.2f}s)')
-          "
+          python solve_a288583_sharded.py --n 11 --j ${{ matrix.j }} --spec ${{ matrix.spec }} --workers 4 --time-limit 20400.0 --out n11_j${{ matrix.j }}_${{ matrix.spec }}.json
       - uses: actions/upload-artifact@v4
         with:
-          name: n11-j${{ matrix.j }}
-          path: n11_j${{ matrix.j }}.json
+          name: n11-j${{ matrix.j }}-${{ matrix.spec }}
+          path: n11_j${{ matrix.j }}_${{ matrix.spec }}.json
           retention-days: 30
