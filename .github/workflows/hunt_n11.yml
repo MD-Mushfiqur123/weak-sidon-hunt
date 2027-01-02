@@ -2,8 +2,6 @@ name: Hunt A288583(11) Parallel
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
 
 jobs:
   solve:

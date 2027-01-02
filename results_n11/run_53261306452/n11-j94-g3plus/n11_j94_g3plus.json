@@ -1,0 +1,46 @@
+{
+  "n": 11,
+  "j": 94,
+  "spec": "g3plus",
+  "status": "UNSAT",
+  "time": 601.931,
+  "witness": null,
+  "sub": [
+    {
+      "g": 3,
+      "status": "UNSAT",
+      "time": 441.534,
+      "witness": null
+    },
+    {
+      "g": 4,
+      "status": "UNSAT",
+      "time": 141.268,
+      "witness": null
+    },
+    {
+      "g": 5,
+      "status": "UNSAT",
+      "time": 16.958,
+      "witness": null
+    },
+    {
+      "g": 6,
+      "status": "UNSAT",
+      "time": 1.705,
+      "witness": null
+    },
+    {
+      "g": 7,
+      "status": "UNSAT",
+      "time": 0.254,
+      "witness": null
+    },
+    {
+      "g": 8,
+      "status": "UNSAT",
+      "time": 0.202,
+      "witness": null
+    }
+  ]
+}

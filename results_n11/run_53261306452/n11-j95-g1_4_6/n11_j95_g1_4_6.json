@@ -1,0 +1,11 @@
+{
+  "n": 11,
+  "j": 95,
+  "spec": "g1_4_6",
+  "g": 1,
+  "x2_min": 4,
+  "x2_max": 6,
+  "status": "UNSAT",
+  "time": 861.521,
+  "witness": null
+}
